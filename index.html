@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive 3D Solar System - Realistic Physics Simulation</title>
+    <meta name="description"
+        content="Explore our solar system with realistic physics-based gravity simulation using Three.js">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Main Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Control Panel -->
+    <div id="control-panel">
+        <h1>🌌 Solar System</h1>
+
+        <div class="control-group">
+            <button id="playPauseBtn" class="btn btn-primary">
+                <span id="playPauseIcon">⏸</span> Pause
+            </button>
+            <button id="resetBtn" class="btn btn-secondary">🔄 Reset</button>
+        </div>
+
+        <div class="control-group">
+            <label for="speedSlider">
+                <span>Time Scale:</span>
+                <span id="speedValue">10x</span>
+            </label>
+            <input type="range" id="speedSlider" min="1" max="100" value="10" step="1">
+        </div>
+
+        <div class="control-group">
+            <label class="checkbox-label">
+                <input type="checkbox" id="labelsToggle" checked>
+                <span>Show Labels</span>
+            </label>
+        </div>
+
+        <div class="control-group">
+            <label class="checkbox-label">
+                <input type="checkbox" id="orbitsToggle" checked>
+                <span>Show Orbit Trails</span>
+            </label>
+        </div>
+
+        <div class="control-group">
+            <label class="checkbox-label">
+                <input type="checkbox" id="asteroidToggle" checked>
+                <span>Show Asteroid Belt</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- Planet Info Popup -->
+    <div id="planet-info" class="hidden">
+        <button id="closeInfo" class="close-btn">×</button>
+        <h2 id="planetName"></h2>
+        <div id="planetDetails"></div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader"></div>
+        <p>Loading Solar System...</p>
+    </div>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <!-- Main Application -->
+    <script src="main.js"></script>
+</body>
+
+</html>
